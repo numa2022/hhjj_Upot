@@ -50,7 +50,7 @@ $$
 python3 gen_jjint.py
 ```
 
-`mode_material = False` は局所模型で、`hr.dat` は読みません。
+`mode_material = False` は局所模型で、`hr.dat` は読みません(hr.dat内の4fエネルギーシフトの差し引きが考慮される)。
 
 ## 出力（`out/`）
 
