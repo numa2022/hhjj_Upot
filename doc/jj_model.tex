@@ -1,0 +1,400 @@
+\documentclass[a4paper,uplatex,dvipdfmx, longbibliography]{article}
+
+
+% 数式
+\usepackage{amsmath,amsfonts}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{enumerate}
+
+% 画像
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{arydshln}
+
+%余白設定
+\usepackage[textwidth=50zw,lines=50,top=20truemm,bottom=20truemm]{geometry}
+\geometry{a4paper}
+
+\usepackage{float}
+
+\usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}  % to reference number [1]
+
+\usepackage{xcolor}
+
+\usepackage{mdframed}
+
+\usepackage{indentfirst}
+
+
+
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{empty}
+
+\newcommand{\memo}[1]{{\color{magenta}#1}}
+
+
+
+% --- apsrev4-2 でタイトルを表示させるための設定 ---
+\makeatletter
+\AtBeginDocument{%
+    \newwrite\bibnotes
+    \def\bibnotesext{notes.bib}
+    \immediate\openout\bibnotes=\bibnotesext
+    \immediate\write\bibnotes{@CONTROL{REVTEX42Control}}
+    \immediate\write\bibnotes{@CONTROL{apsrev42Control,author="08",editor="1",pages="0",title="01",year="1"}}
+    \if@filesw
+    \immediate\write\@auxout{\string\citation{apsrev42Control}}%
+    \fi
+}
+\makeatother
+
+\begin{document}
+\nocite{apsrev42Control} % これを \begin{document} の直後に置く
+
+
+\title{Effective $j$-$j$ coupling model in $f^2$ Electron system}
+\author{Koki Numa}
+\maketitle
+
+
+\section{Many-Body Hamiltonian represented by $(l,m,s,\sigma)$ basis}
+\label{sec:1}
+
+From the previous study~\cite{Hotta-Harima}, standard $j$-$j$ coupling model which ignore the $j=7/2$ multiplet
+cannot reproduce the $\Gamma_3$ ground state doublet in $f^2(J=4)$ multiplet. But, this $\Gamma_3$ ground state doublet relate to
+the multipolar order in the $\mathrm{Pr}$ compound. So in this note, in order to repruduce $\Gamma_3$ ground state doublet,
+we derive the effective $j$-$j$ coupling model which including the effect of crystalline electronic field (CEF) $B_6^0$ term
+as a pertubation of spin-orbit coupling $1/\lambda$ according to ref.~\cite{Hotta-Harima}.
+
+First of all, we define the local $f$-electron Hamiltonian. However,
+here we will denote the Hamiltonian expressed byin the $ls$ basis as $H^{(ls)}$ in contrust to ref.~\cite{Hotta-Harima},
+
+\begin{align}
+      \label{eq:1-1}
+      H^{(ls)}=H^{(ls)}_{\mathrm{so}}+H^{(ls)}_{\mathrm{CEF}}+H^{(ls)}_{\mathrm{int}}
+\end{align}
+The first term indicates the spin-orbit coupling, written as,
+\begin{align}
+      \label{eq:1-2}
+      H^{(ls)}_{\mathrm{so}}=\lambda\sum_{m,\sigma,m',\sigma'}\zeta_{m,\sigma;m',\sigma'}f^\dag_{m\sigma}f_{m'\sigma'}
+\end{align}
+where $\lambda$ is the spin-orbit coupling constant, $f_{m|sigma}$ is the annihilation operator of $f$ electron, $\sigma=\pm1$ for up or down spin,
+$m$ is the $z$-component of angular momentum $l=3$, and the matrix elements are expressed by
+\begin{align}
+      \label{eq:1-3}
+       & \zeta_{m,\sigma;m,\sigma}=\frac{m\sigma}{2}                           \\
+       & \zeta_{m+\sigma,-\sigma;m,\sigma}=\frac{\sqrt{l(l+1)-m(m+\sigma)}}{2}
+\end{align}
+and zero for other cases.
+
+The second term denotes the CEF potential, given by
+\begin{align}
+      \label{eq:1-4}
+      H_{\mathrm{CEF}}=\sum_{m,m',\sigma}B_{m,m'}f^\dag_{m\sigma}f_{m'\sigma}
+\end{align}
+where $B^{(ls)}_{m,m'}$ is determined from the CEF tabel for $J=l=3$. $B^{(ls)}_{m,m'}$ is expressed by two CEF parameters $B^{(ls)}_{40}$ and
+$B^{(ls)}_{60}$ for $J=3$ for the cubic symmetry, as
+\begin{align}
+      \label{eq:1-5}
+       & B^{(ls)}_{3,3}=B^{(ls)}_{-3,-3}=180B^{(ls)}_{40}+180B^{(ls)}_{60} \notag          \\
+       & B^{(ls)}_{2,2}=B^{(ls)}_{-2,-2}=-420B^{(ls)}_{40}-1080B^{(ls)}_{60} \notag        \\
+       & B^{(ls)}_{1,1}=B^{(ls)}_{-1,-1}=60B^{(ls)}_{40}+2700B^{(ls)}_{60}                 \\
+       & B^{(ls)}_{0,0}=360B^{(ls)}_{40}-3600B^{(ls)}_{60} \notag                          \\
+       & B^{(ls)}_{3,-1}=B^{(ls)}_{-3,1}=60\sqrt{15}(B^{(ls)}_{40}-21B^{(ls)}_{60}) \notag \\
+       & B^{(ls)}_{2,-2}=300B^{(ls)}_{40}+7560B^{(ls)}_{60}
+\end{align}
+Note the relation of $B^{(ls)}_{m,m'}=B^{(ls)}_{m',m}$. Following the traditional motation, we define,
+\begin{align}
+      \label{eq:1-6}
+      B^{(ls)}_{40}=\frac{wx}{F(4)},\;\;\;B^{(ls)}_{60}=\frac{w(1-|x|)}{F(6)}\;\;\;(F(4)=15\;\mathrm{and}\;F(6)=180\;\mathrm{for}\;J=3)
+\end{align}
+where $x$ and the sign of $w$ specify the CEF enrgy scheme, while $|w|$ determies the energy scale for the CEF potential. In actual $f$-electron system,
+the magnitude of $|w|$ is generally $10^{-4}\sim10^{-3}$ eV.
+
+Finally, $H^{(ls)}_{\mathrm{int}}$ denotes Coulomb interaction term and its matrix elements $I^{(ls)}_{m_1m_2,m_3m_4}$, given by
+\begin{align}
+      \label{eq:1-7}
+       & H^{(ls)}_{\mathrm{int}}=\sum_{m_1,m_2,m_3,m_4}\sum_{\sigma,\sigma'}I^{(ls)}_{m_1m_2,m_3m_4}f^\dag_{m_1\sigma}f^\dag_{m_2\sigma'}f_{m_3\sigma'}f_{m_4\sigma} \\
+       & I^{(ls)}_{m_1m_2,m_3m_4}=\sum^6_{k=0}F^kc_k(m_1,m_4)c_k(m_2,m_3)
+\end{align}
+Here, $F^k$ is the Slater-Condon parameter and $c_k$ is the Gaunt coefficient. Note that the sum is limited by the Wigner-Eckart theorem to $k=0,\;2,\;4,\;6$ \cite{Kusunose-boook}.
+
+
+
+\section{Constructiong the Effective $j$-$j$ Coupling Model}
+\label{sec:2}
+\subsection{Standard $j$-$j$ Coupling Model}
+\label{ssec:2-1}
+
+Next, we transform hte basis from $(lm,s\sigma)$ to $(j\mu)$ connected by Clebsh-Gordan coefficients, where $j$ is the total angular momentum and $\mu$ is the
+$z$-components of $j$. Hereafter we use symbol "a" and "b" for $j=5/2$ and $j=7/2$, respectively.
+Now, we define the $f_{j\mu}$ as the anihilation operator for $f$-electron labeled by $j$ and $\mu$ as following,
+\begin{align}
+      \label{eq:2-1}
+      f_{j\mu}=\sum_{m,\sigma}C_{j,\mu;m,\sigma}f_{m\sigma}
+\end{align}
+where the Clebsh-Gordan coefficient $C_{j,\mu;m,\sigma}$ is given by
+\begin{align}
+      \label{eq:2-2}
+       & C_{a,\mu;\mu-\sigma/2,\sigma}=-\sigma\sqrt{\frac{7/2-\sigma\mu}{7}} \\
+       & C_{b,\mu;\mu-\sigma/2,\sigma}=\sqrt{\frac{7/2+\sigma\mu}{7}}
+\end{align}
+and other components are zero.
+
+After the transformation, we express the Hamiltonian based in $(j\mu)$ : $H^{(j)}$ is give by
+\begin{align}
+      \label{eq:2-3}
+      H^{(j)}=H^{(j)}_{\mathrm{so}}+H^{(j)'}
+\end{align}
+where the spin-orbit coupling term $H^{(j)}_{\mathrm{so}}$ is diagonalized as
+\begin{align}
+      \label{eq:2-4}
+      H_{\mathrm{so}}=\sum_{j,\mu}\lambda_jf^\dag_{j\mu}f_{j\mu}
+\end{align}
+with $\lambda_a=-2\lambda$ and $\lambda_b=(3/2)\lambda$. The remaining part includes the CEF and Coulomb interaction terms as
+\begin{align}
+       & H^{(j)'}=H^{(j)}_{\mathrm{CEF}}+H^{(j)}_{\mathrm{int}} 
+       \label{eq:2-5}                                                                                                                                \\
+       & H^{(j)}_{\mathrm{CEF}}=\sum_{j_1\mu_1,j_2\mu_2}\tilde{B}^{j_1,j_2}_{\mu_1,\mu_2}f^\dag_{j_1\mu_1}f_{j_2\mu_2}           
+       \label{eq:2-52}                                                                \\
+       & H^{(j)}_{\mathrm{int}}=\sum_{j_1,j_2,j_3,j_4}\sum_{\mu_1,\mu_2,\mu_3,\mu_4}\tilde{I}^{j_1j_2,j_3j_4}_{\mu_1\mu_2,\mu_3\mu_4}f^\dag_{j_1\mu_1}f^\dag_{j_2\mu_2}f_{j_3\mu_3}f_{j_4\mu_4}
+\end{align}
+
+In a standard $j$-$jj$-coupling model, the problem is simplified by taking the spin-orbit coupling constant $\lambda\rightarrow\infty$ and neglecting the
+$j=7/2$ multiplet. In this limit, the $B^{(ls)}_{60}$ term of the CEF potential is ignored, and as a result the
+$\Gamma_3$ ground-state doublet is not realized in the $f^2$ multiplet.
+
+\subsection{Effective $j$-$j$ Coupling Model due to the Expansion in Terms of $1/\lambda$}
+\label{ssec:2-2}
+In order to obtain the effective model, we use the degerate pertubation theory by treating $H^{(j)'}$ as a pertubation to $H^{(j)}_{\mathrm{so}}$. The effective model is written as
+\begin{align}
+      \label{eq:2-6}
+      H_{\mathrm{eff}}=H_a^{(0)}+H_a^{(1)}
+\end{align}
+where $H_{j}^{(k)}$ denotes the $k$th-order term with respect to $1/\lambda$ for the multiplet labeled by $j$. The zeroth-order term $H_a^{(0)}$ indicates the model in the standard $j$-$j$ coupling scheme which ignore the all terms including the symbol $b\;(j=7/2)$, we obtain $H_a^{(0)}$ as
+\begin{align}
+      \label{eq:2-7}
+      H^{(0)}_a=H^{(0)}_{\mathrm{CEF}}+H^{(0)}_{\mathrm{int}}
+\end{align}
+The CEF term is given by
+\begin{align}
+      \label{eq:2-8}
+      H^{(0)}_{\mathrm{CEF}}=\sum_{\alpha_1,\alpha_2}\tilde{B}^{a,a}_{\alpha_1,\alpha_2}f^\dag_{a\alpha_1}f_{a\alpha_2}
+\end{align}
+where $\tilde{B}^{a,a}_{\alpha_1,\alpha_2}$ denotes the CEF potential for $j=5/2$ ($B^{(j)}_{40}$), given by
+\begin{align}
+      \label{eq:2-9}
+       & \tilde{B}^{a,a}_{\pm5/2,\pm5/2}=60B^{(j)}_{40} \notag                                         \\
+       & \tilde{B}^{a,a}_{\pm3/2,\pm3/2}=-180B^{(j)}_{40} \notag                                       \\
+       & \tilde{B}^{a,a}_{\pm1/2,\pm1/2}=120B^{(j)}_{40}                                               \\
+       & \tilde{B}^{a,a}_{\pm5/2,\mp3/2}=\tilde{B}^{a,a}_{\mp3/2,\pm5/2}=60\sqrt{5}B^{(j)}_{40} \notag \\
+       & \left(B^{(j)}_{40}=\frac{11}{7}B^{(ls)}_{40}\right)
+\end{align}
+
+The Coulomb interaction term is given by
+\begin{align}
+      \label{eq:2-10}
+      H^{(0)}_{\mathrm{int}}=\sum_{\alpha_1,\alpha_2,\alpha_3,\alpha4}\tilde{I}_{\alpha_1\alpha2,\alpha_3\alpha_4}^{aa,aa}f^\dag_{a\alpha_1}f^\dag_{a\alpha_2}f_{a\alpha_3}f_{a\alpha_4}
+\end{align}
+where the Coulomb integral $\tilde{I}^{aa,aa}$ is expressed by the three Racah parameters, $E_0,E_1$ and $E_2$, which are related to the Slater-Condon parameters as
+\begin{align}
+      E_0 & = F^0-\frac{80}{1225}F^2-\frac{12}{441}F^4 \notag \\
+      E_1 & = \frac{120}{1225}F^2+\frac{18}{441}F^4           \\
+      E_2 & = \frac{12}{1225}F^2-\frac{1}{441}F^4 \notag
+\end{align}
+The matrix elements of $\tilde{I}^{aa,aa}$ are clculated ib ref. \cite{Hotta-Rhacah}. These are given by
+\begin{align}
+      \label{eq:I_matele}
+       & I_{5/2,3/2;3/2,5/2}=E_0-5E_2 \notag         \\
+       & I_{5/2,1/2;1/2,5/2}=E_0-5E_2 \notag         \\
+      \notag                                         \\
+       & I_{3/2,1/2;1/2,3/2}=E_0+4E_2 \notag         \\
+       & I_{5/2,-1/2;-1/2,5/2}=E_0 \notag            \\
+       & I_{3/2,1/2;-1/2,5/2}=-3\sqrt{5}E_2 \notag   \\
+       & I_{3/2,-1/2;-1/2,3/2}=E_0-E_2 \notag        \\
+       & I_{5/2,-3/2;-3/2,5/2}=E_0+5E_2              \\
+       & I_{3/2,-1/2;-3/2,5/2}=-2\sqrt{10}E_2 \notag \\
+      \notag                                         \\
+       & I_{1/2,-1/2;-1/2,1/2}=E_0+2E_2+E_1 \notag   \\
+       & I_{3/2,-3/2;-3/2,3/2}=E_0-3E_2+E_1 \notag   \\
+       & I_{5/2,-5/2;-5/2,5/2}=E_0+5E_2+E_1 \notag   \\
+       & I_{1/2,-1/2;-3/2,3/2}=-E_1-3E_2 \notag      \\
+       & I_{1/2,-1/2;-5/2,5/2}=E_1-5E_2 \notag       \\
+       & I_{3/2,-3/2;-5/2,5/2}=-E_1 \notag
+\end{align}
+Note here the following relations:
+\begin{align}
+      \label{eq:I_matele_rel}
+       & I_{\mu\nu;\nu'\mu'}=I_{\mu'\nu';\nu\mu}     \\
+       & I_{\mu\nu;\nu'\mu'}=I_{-\nu-\mu;-\mu'-\nu'}
+\end{align}
+
+\memo{*** is it different from Hotta-Rhcah in the coefficient 1/2? ***.}
+In the case of $n=2$, we can obtain the following 15 eigen energies as
+\begin{align}
+      \label{eq:n2_energy}
+       & E_{J=4}[9]=E_0-5E_2 \\
+       & E_{J=2}[5]=E_0+9E_2 \\
+       & E_{J=0}[1]=E_0+3E_1
+\end{align}
+
+Now, we consider the correction term in the order of $1/\lambda$, which is written as
+\begin{align}
+      \label{eq:2-11}
+      H^{(1)}_a=H^{(1)}_{\mathrm{CEF}}+H^{(1)}_{\mathrm{int}}
+\end{align}
+The CEF term is given by
+\begin{align}
+      \label{eq:2-12}
+      H^{(1)}_{\mathrm{CEF}}=\sum_{\alpha_1,\alpha_2}\tilde{B}^{(1)}_{\alpha_1,\alpha_2}f^\dag_{a\alpha_1}f_{a\alpha_2}
+\end{align}
+with
+\begin{align}
+      \label{eq:2-13}
+      \tilde{B}^{(1)}_{\alpha_1,\alpha_2}=\sum_{\beta}\frac{
+            \langle \alpha_1|H_{\mathrm{CEF}}|\beta\rangle
+            \langle \beta|H_{\mathrm{CEF}}|\alpha_2\rangle
+      }{\lambda_a-\lambda_b}
+\end{align}
+where $\ket{a}=f^\dag_{a\alpha}\ket{0}$ and $\ket{\beta}=f^\dag_{b\beta}=\ket{0}$. The matrix elemetns of $\tilde{B}^{(1)}_{\alpha_1,\alpha_2}$ are given by
+\begin{align}
+      \label{eq:2-14}
+       & \tilde{B}^{(1)}_{5/2,5/2}=\tilde{B}^{(1)}_{-5/2,-5/2}=\frac{5}{6}\varepsilon_8+\frac{1}{6}\varepsilon_7 \notag \\
+       & \tilde{B}^{(1)}_{3/2,3/2}=\tilde{B}^{(1)}_{-3/2,-3/2}=\frac{1}{6}\varepsilon_8+\frac{5}{6}\varepsilon_7 \notag \\
+       & \tilde{B}^{(1)}_{1/2,1/2}=\tilde{B}^{(1)}_{-1/2,-1/2}=\varepsilon_8                                            \\
+       & \tilde{B}^{(1)}_{5/2,-3/2}=\tilde{B}^{(1)}_{3/2,-5/2}=\frac{\sqrt{5}}{6}(\varepsilon_8-\varepsilon_7) \notag
+\end{align}
+where $\varepsilon_7$ and $\varepsilon_8$ which corresponding to the energy corrections of $\Gamma_7$ and $\Gamma_8$ states are given by
+\begin{align}
+      \label{eq:2-15}
+       & \varepsilon_7=-\left(\frac{240}{7}\right)^2\frac{6}{7\lambda}\left(5B^{(ls)}_{40}+126B^{(ls)}_{60}\right)^2 \\
+       & \varepsilon_8=-\left(\frac{720}{7}\right)^2\frac{10}{7\lambda}\left(B^{(ls)}_{40}-21B^{(ls)}_{60}\right)^2
+\end{align}
+\memo{*** ↑need to derive above CEF term ***}
+
+And concerning the $1/\lambda$-correction to the two-body potential, $H^{(1)}_{\mathrm{int}}$ is expressed as
+\begin{align}
+      \label{eq:2-16}
+      H^{(1)}_{\mathrm{int}}=\sum_{\alpha_1,\alpha_2,\alpha_3,\alpha_4}\tilde{I}^{(1)}_{\alpha_1\alpha_2,\alpha_3\alpha_4}f^\dag_{a\alpha_1}f^\dag_{a\alpha_2}f_{a\alpha_3}f_{a\alpha_4}
+\end{align}
+where the two-body potential is formally given by
+\begin{align}
+      \label{eq:2-17}
+      \tilde{I}^{(1)}_{\alpha_1\alpha_2,\alpha_3\alpha_4}= & \sum_{\alpha,\beta}\frac{\langle\alpha_1\alpha_2|H'|\alpha\beta\rangle\langle\beta\alpha|H'|\alpha_3\alpha_4\rangle}{\lambda_a-\lambda_b}\notag               \\
+                                                           & +\sum_{\beta_1,\beta_"}\frac{\langle\alpha_1\alpha_2|H'|\beta_1\beta_2\rangle\langle\beta_2\beta_1|H'|\alpha_3\alpha_4\rangle}{2(\lambda_a-\lambda_b)} \notag \\
+                                                           & -\langle\alpha_1\alpha_2|H^{(1)}_{\mathrm{CEF}}|\alpha_3\alpha_4\rangle
+\end{align}
+% where
+$\ket{\alpha_1\alpha_2}=f^\dag_{a\alpha_1}f^\dag_{a\alpha_2}\ket{0},\;\ket{\alpha\beta}=f^\dag_{a\alpha}f^\dag_{b\beta}\ket{0}$ and $\ket{\beta_1\beta_2}=f^\dag_{b\beta_1}f^\dag_{b\beta_2}\ket{0}$. Nota that the final term in Eq.~\ref{eq:2-17} is needed to avoid the double-count of the contribution from $H^{(1)}_{\mathrm{CEF}}$. 
+% In the ref.~\cite{Yamamura-PhD}, the matrix elements of $H^{(0)}_{\mathrm{int}}+H^{(1)}_{\mathrm{int}}$ are derived. Then he denoted the K and its subscript $a,b,c$ and $\uparrow,\downarrow$ which indicate the following irreducible representation of CEF eigen states in the cubic symmetry.
+% \begin{align}
+%       \label{eq:2-18}
+%        & \begin{matrix}
+%                f^\dag_{a\uparrow}=\sqrt{\frac{5}{6}}f^\dag_{-5/2}+\sqrt{\frac{1}{6}}f^\dag_{3/2} \\
+%                f^\dag_{a\downarrow}=\sqrt{\frac{5}{6}}f^\dag_{5/2}+\sqrt{\frac{1}{6}}f^\dag_{-3/2}
+%          \end{matrix}\;\;\;(\Gamma_{8a}) \\
+%        & \begin{matrix}
+%                f^\dag_{b\uparrow}=f^\dag_{-1/2} \\
+%                f^\dag_{b\downarrow}=f^\dag_{1/2}
+%          \end{matrix}\;\;\;(\Gamma_{8b})                                                                           \\
+%        & \begin{matrix}
+%                f^\dag_{c\uparrow}=\sqrt{\frac{1}{6}}f^\dag_{-5/2}-\sqrt{\frac{5}{6}}f^\dag_{3/2} \\
+%                f^\dag_{c\downarrow}=\sqrt{\frac{1}{6}}f^\dag_{5/2}-\sqrt{\frac{5}{6}}f^\dag_{-3/2}
+%          \end{matrix}\;\;\;(\Gamma_{7c})
+% \end{align}
+
+% The matrix element $K_{\gamma_1\gamma_2;\gamma_3\gamma_4},$ $\gamma=\{a\uparrow,\;a\downarrow,\;b\uparrow,\;b\downarrow,\;c\uparrow,\;c\downarrow\}$ are given by
+% \begin{align}
+%       \label{eq:2-19}
+%        & K_{a\uparrow b\uparrow;b\uparrow a\uparrow}=E_0-\frac{13}{3}E_2-24000B^{(ls)}_{60} \notag                 \\
+%        & K_{b\uparrow c\uparrow;c\uparrow b\uparrow}=E_0-\frac{5}{3}E_2-3480B^{(ls)}_{60} \notag                   \\
+%        & K_{c\downarrow a\downarrow;a\downarrow c\downarrow}=E_0+5E_2+360B^{(ls)}_{60} \notag                      \\
+%        & K_{a\uparrow b\uparrow;c\uparrow b\uparrow}=\frac{2\sqrt{5}}{3}E_2+1200\sqrt{5}B^{(ls)}_{60} \notag       \\
+%        & K_{a\uparrow b\uparrow;a\downarrow c\downarrow}=-\frac{2\sqrt{15}}{3}E_2-1200\sqrt{5}B^{(ls)}_{60} \notag \\
+%        & K_{b\uparrow c\uparrow;a\downarrow c\downarrow}=-\frac{10\sqrt{3}}{3}E_2+1560\sqrt{3}B^{(ls)}_{60} \notag \\
+%       \notag                                                                                                       \\
+%        & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}=E_0-\frac{13}{3}E_2-24000B^{(ls)}_{60} \notag         \\
+%        & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag                                               \\
+%        & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag                                               \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\
+%       \notag                                                                                                       \\
+%        & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag                                               \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}= \notag \\       & K_{a\downarrow b\downarrow;b\downarrow a\downarrow}=
+% \end{align}
+
+% \memo{*** is it consistent with Hotta-Harima ref? ***}
+
+
+% \begin{align}
+%       \label{eq:2-21}
+%       f_{\gamma}=\sum_{\mu}C_{\gamma;\mu}f_{\mu},\;\;\;f_{\mu}=\sum_{\gamma}C^\ast_{\gamma;\mu}f_{\gamma}
+% \end{align}
+
+% \begin{align}
+%       \label{eq:2-22}
+%       \sum_{\gamma}C^\ast_{\gamma;\mu}C_{\gamma;\mu'}=\delta_{\mu,\mu'},\;\;\;\sum_{\mu}C^\ast_{\gamma;\mu}C_{\gamma';\mu}=\delta_{\gamma,\gamma'}
+% \end{align}
+
+% \begin{align}
+%       \label{eq:2-23}
+%       K_{\gamma_1\gamma_2;\gamma_3\gamma_4} =\bra{\gamma_1\gamma_2}K\ket{\gamma_3\gamma_4} =\bra{0}f_{\gamma_1}f_{\gamma_2}Kf^\dag_{\gamma_3}f^\dag_{\gamma_4}\ket{0}
+%       =\sum_{\mu_1,\mu_2,\mu_3,\mu_4}C_{\gamma_1;\mu_1}C_{\gamma_2;\mu_2}C^\ast_{\gamma_3;\mu_3}C^\ast_{\gamma_4;\mu_4}K_{\mu_1\mu_2;\mu_3\mu_4}
+% \end{align}
+
+% \begin{align}
+%       \label{eq:2-24}
+%       K_{\mu_1\mu_2;\mu_3\mu_4}=\sum_{\gamma_1,\gamma_2,\gamma_3,\gamma_4}C^\ast_{\gamma_1;\mu_1}C^\ast_{\gamma_2;\mu_2}C_{\gamma_3;\mu_3}C_{\gamma_4;\mu_4}K_{\gamma_1\gamma_2;\gamma_3\gamma_4}
+% \end{align}
+
+
+
+
+
+
+
+
+
+\section{Actual Calculation Prosess (ここから日本語)}
+
+
+\begin{itemize}
+  \item[①] まず、$l=3,s=1/2$の基底で表現された結晶場Hamiltonian($H^{(ls)}_{\mathrm{CEF}}$-$14\times14$行列)とCoulomb相互作用($H^{(ls)}_{\mathrm{int}}$-$14^2\times14^2$行列)を定義式(\ref{eq:1-4}),(\ref{eq:1-7})に基づいて準備する。
+  この時、$H^{(ls)}_{\mathrm{int}}$の行列要素はDCoreの"slaterbasis$=$spherical"で得られる相互作用に相当するはずなので、出力されたumat.in.npyから計算の確認をする。
+  \item[②] 以下の式に基づいて$(lm,s\sigma)\rightarrow(j\mu)$へ基底変換することで、$H^{(j)}_{\mathrm{CEF}}$[式(\ref{eq:2-5})]と$H^{(j)}_{\mathrm{int}}$[式(\ref{eq:2-52})]を求める。
+  ここで求めた行列は$1/\lambda$摂動の計算で必要な$j=7/2$の要素を含む。
+  \begin{align}
+      H^{(j)}_{\mathrm{CEF}}&=\sum_{j_1\mu_1,j_2\mu_2}\left(\sum_{mm'\sigma}B^{(ls)}_{mm'}C^\dag_{j_1\mu_1;m\sigma}C_{j_2\mu_2;m'\sigma}\right)f^\dag_{j_1\mu_1}f_{j_2\mu_2}\\
+      H^{(j)}_{\mathrm{int}}&=\sum_{j_1j_2j_3j_4}\sum_{\mu_1\mu_2\mu_3\mu_4}\left(\sum_{m_1m_2m_3m_4}\sum_{\sigma\sigma'}I^{(ls)}_{m_1m_2,m_3m_4}C^\dag_{j_1\mu_1;m_1\sigma}C^\dag_{j_2\mu_2;m_2\sigma'}C_{j_3\mu_3;m_3\sigma'}C_{j_4\mu_4;m_4\sigma}\right) \notag \\
+      &\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\times f^\dag_{j_1\mu_1}f^\dag_{j_2\mu_2}f_{j_3\mu_3}f_{j_4\mu_4}
+  \end{align}
+  \item[③] ②で得られた$H^{(j)}_{\mathrm{CEF}}$と$H^{(j)}_{\mathrm{int}}$の行列要素を用いて$1/\lambda$摂動の0次と1次項$H_0^{(0)},\;H_0^{(1)}$を計算する。この時, $\tilde{I}^{(1)}_{\alpha_1\alpha_2,\alpha_3\alpha_4}$[式(\ref{eq:2-17})]に含まれる
+  二重計上の差し引き部分$\bra{\alpha_1\alpha_2}H^{(1)}_{\mathrm{CEF}}\ket{\alpha_3\alpha_4}$は、生成消滅演算子の交換関係$\{f^\dag_a,f_b\}=\delta_{a,b}$より、
+  \begin{align}
+     \bra{\alpha_1\alpha_2}H^{(1)}_{\mathrm{CEF}}\ket{\alpha_3\alpha_4}= 
+     \tilde{B}^{(1)}_{\alpha_1,\alpha_3}\delta_{\alpha_2,\alpha_4}-\tilde{B}^{(1)}_{\alpha_1,\alpha_4}\delta_{\alpha_2,\alpha_3}
+     +\tilde{B}^{(1)}_{\alpha_2,\alpha_4}\delta_{\alpha_1,\alpha_3}-\tilde{B}^{(1)}_{\alpha_2,\alpha_3}\delta_{\alpha_1,\alpha_4}
+  \end{align}
+  から評価できる。生成された結晶場Hamiltonianをpot.inに、クーロン相互作用をumat.npyに保存して厳密対角化ソルバーに利用する。
+\end{itemize}
+
+
+
+
+% \section{課題}
+% \begin{itemize}
+%       \item まずは、$1/\lambda$の摂動を含まない$j$-$j$結合Hamiltonianである$H^{(0)}_{\mathrm{CEF}}+H^{(0)}_{\mathrm{int}}$[式(eq:2-8),(eq:2-10)]を用いて、
+%             CEFパラメータ$w,\;x$に対する$f^2(J=4)$のLea-Leask-Wolf図を作成する。
+%             $H^{(0)}_{\mathrm{CEF}}$と$H^{(ls)}_{\mathrm{CEF}}$の行列要素の関係は式(\ref{eq:2-9})で、$H^{(0)}_{\mathrm{int}}$の行列要素は式(\memo{???})で与えられているので、
+%             自分でpotファイルとinteractionファイルを用意する。
+%             計算したLea-Leask-Wolf図は文献\cite{Hotta-Harima}のFig. 2(b)を再現し、$\Gamma_3$二重項が基底状態にならないことを確認する(前にソルバーの"slater-f"で確認した)。
+%       \item 次に、$H^{(0)}_{\mathrm{CEF}}+H^{(0)}_{\mathrm{int}}$に$1/\lambda$の摂動項$H^{(1)}_{\mathrm{CEF}}+H^{(1)}_{\mathrm{int}}$[式(\ref{eq:2-12}),(\ref{eq:2-16})]
+%             を取り入れて、同じく$f^2(J=4)$のLea-Leask-Wolf図を作成する。特に、相互作用項$H^{(0)}_{\mathrm{int}}+H^{(1)}_{\mathrm{int}}$の行列要素は山村さんの博士論文\cite{Yamamura-PhD}に
+%             記載されているため[式(\memo{???})]、まずは手打ちで入力して$\Gamma_3$基底二重項の確認をした方が良さそう。
+% \end{itemize}
+
+
+
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+
+\end{document}

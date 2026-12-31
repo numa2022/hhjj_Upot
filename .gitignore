@@ -1,0 +1,23 @@
+# Wannier90 の hr.dat（各約 90MB。GitHub には載せない）
+*hr.dat
+*_hr.dat
+**/replace_hr.dat
+
+# macOS / エディタ
+.DS_Store
+**/.DS_Store
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# バックアップ・生成物（必要なら手元に残す）
+*.bak
+out/replace_hr.dat
+
+# GitHub に上げないローカル資料・作業用
+doc/ref/
+test_umat_0/
